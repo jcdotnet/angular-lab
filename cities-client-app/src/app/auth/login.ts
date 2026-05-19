@@ -45,6 +45,7 @@ export class Login {
 
         localStorage['token'] = response.token;
         localStorage['refreshToken'] = response.refreshToken;
+        localStorage['userName'] = response.email || ''; 
 
         this.router.navigate(['/cities']);
       },

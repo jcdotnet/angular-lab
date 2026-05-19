@@ -13,18 +13,16 @@ export class App {
   private router = inject(Router);
 
   protected readonly title = signal('Cities Manager App');
+  protected readonly currentUserName = this.authService.currentUserName;
 
-  get loggedOut() {
-    return !this.authService.currentUserName();
-  }
-
-  onLogout(event: PointerEvent) {
+  onLogout(event: PointerEvent): void {
     event.preventDefault();
     this.authService.logout().subscribe({
       next: (response) => { 
         this.authService.currentUserName.set(null);
 
         localStorage.removeItem('token');
+        localStorage.removeItem('userName');
 
         this.router.navigate(['/login']);
       },
