@@ -6,7 +6,7 @@ export const authGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  // TO-DO later: maybe to incercept HTTP 401 errors 
+  // TO-DO later: check token expiration
   if (authService.isAuthenticated) {
     return true; 
   } else {

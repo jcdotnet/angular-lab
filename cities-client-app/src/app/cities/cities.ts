@@ -10,6 +10,7 @@ import { City } from './city.model';
 import { LoginModel } from '../auth/login.model';
 import { CountriesService } from '../countries/countries.service';
 import { Country } from '../countries/country.model';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-cities',
@@ -24,11 +25,11 @@ export class Cities implements OnInit {
 
   cities = signal<City[]>([]);
   countries = signal<Country[]>([]);
-  //error = signal('');
+  error = signal<string>('');
 
   cityForm = new FormGroup({
     name: new FormControl('', {
-      validators: [Validators.required]
+      validators: [Validators.required, Validators.minLength(2)]
     }),
     countryId: new FormControl('', {
       validators: [Validators.required]
@@ -63,7 +64,7 @@ export class Cities implements OnInit {
                 validators: [Validators.required]
               }),
               name: new FormControl({ value: city.name, disabled: true }, {
-                validators: [Validators.required]
+                validators: [Validators.required, Validators.minLength(2)]
               }),
               countryId: new FormControl({ value: city.countryId, disabled: true }, {
                 validators: [Validators.required]
@@ -76,6 +77,11 @@ export class Cities implements OnInit {
         console.log(error.message); //this.error.set(error.message);
       },
     });
+  }
+
+  getCityNameControl(idx: number) {
+    const formArray = this.citiesForm.get('cities') as FormArray;
+    return formArray.controls[idx]?.get('name');
   }
 
   ngOnInit() {
@@ -96,9 +102,11 @@ export class Cities implements OnInit {
 
         this.cityForm.reset();
         this.cityFormSubmitted = false;
+
+        this.error.set('');
       },
       error: (error) => {
-        console.log(error.message); //this.error.set(error.message);
+        this.showErrors(error);
       },
     });
   }
@@ -122,9 +130,10 @@ export class Cities implements OnInit {
         //console.log(response); // null
         this.editCityId = null;
         formGroup.reset(formGroup.value);
+        this.error.set('');
       },
       error: (error: any) => {
-        console.log(error);
+        this.showErrors(error);
       },
     });
   }
@@ -158,5 +167,12 @@ export class Cities implements OnInit {
       },
       error: (error: any) => { console.log(error); }
     });
+  }
+
+  private showErrors(error: HttpErrorResponse): void {
+    console.log(error.message); 
+    if (error.status === 401) this.error.set('Unauthorized');
+    else if (error.status === 409) this.error.set('City name already exists');
+    setTimeout(() => this.error.set(''), 3000);
   }
 }
