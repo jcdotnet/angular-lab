@@ -154,20 +154,19 @@ export class Cities implements OnInit {
     }
   }
 
-  // refresh should be done automatically (e.g. after listing)
-  // or we can use a middleware to check the expiration
-  // we are using a button here for this demo project
-  onRefresh() {
-    this.authService.generateNewToken().subscribe({
-      next: (response: LoginModel) => {
-        localStorage['token'] = response.token;
-        localStorage['refreshToken'] = response.refreshToken;
+  // Removed refresh token button
+  // Refresh is now handled asynchronously by the authGuard
+  // onRefresh() {
+  //   this.authService.generateNewToken().subscribe({
+  //     next: (response: LoginModel) => {
+  //       localStorage['token'] = response.token;
+  //       localStorage['refreshToken'] = response.refreshToken;
 
-        this.getCities();
-      },
-      error: (error: any) => { console.log(error); }
-    });
-  }
+  //       this.getCities();
+  //     },
+  //     error: (error: any) => { console.log(error); }
+  //   });
+  // }
 
   private showErrors(error: HttpErrorResponse): void {
     console.log(error.message); 

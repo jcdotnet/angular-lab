@@ -21,11 +21,6 @@ export class AuthService {
 		}
 	}
 
-	get isAuthenticated(): boolean {
-		const token = localStorage.getItem('token');
-		return token !== null && token !== undefined && token !== '';
-	}
-
 	login(user: LoginModel) {
 		return this.httpClient.post<LoginModel>(
 			API_BASE_URL + 'login',
