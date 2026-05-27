@@ -17,7 +17,7 @@ export class MatchService {
   private initialState: MatchState = {
     stage: 'Semifinal',
     local: 'Málaga CF',
-    visitor: this.visitors[Math.random() * this.visitors.length],
+    visitor: this.visitors[Math.floor(Math.random() * this.visitors.length)],
     localGoals: 0,
     visitorGoals: 0,
     status: 'Not Started'
@@ -73,7 +73,7 @@ export class MatchService {
       this.localGoals++;
       updatedLocalGoals = this.localGoals;
       this.timelineSource.next(`[Min ${this.minute}'] ⚽ GOAL FOR ${currentState.local.toUpperCase()}!`);
-      this.goalHistorySource.next(`[${currentState.stage}] Goal Event: ${currentState.local} scored! (${updatedLocalGoals}-${updatedVisitorGoals})`);
+      this.goalHistorySource.next(`[${currentState.stage}] Goal: ${currentState.local} scored! (${updatedLocalGoals}-${updatedVisitorGoals})`);
     }
     if (type === 'visitorGoal') {
       this.visitorGoals++;
@@ -86,7 +86,8 @@ export class MatchService {
       ...currentState,
       status: updatedStatus,
       localGoals: updatedLocalGoals,
-      visitorGoals: updatedVisitorGoals
+      visitorGoals: updatedVisitorGoals,
+      visitor: currentState.visitor 
     });
   }
 

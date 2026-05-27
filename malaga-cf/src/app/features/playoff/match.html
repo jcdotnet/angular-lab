@@ -1,0 +1,66 @@
+<div class="rosaleda">
+    @if (matchState(); as state) {
+    <fieldset>
+        <legend>La Rosaleda (Playoff {{ state.stage }})</legend>
+        <h2>{{ state.local }} {{ state.localGoals }} - {{ state.visitorGoals }} {{ state.visitor }}</h2>
+        <p>Match Status: <strong>{{ state.status }}</strong></p>
+    </fieldset>
+    }
+    <fieldset>
+        <legend>Match Events</legend>
+        <div class="grid">
+            <div>
+                <span>Málaga CF Actions</span>
+                <button (click)="triggerEvent('localGoal')">⚽ Goal</button>
+                <button (click)="triggerEvent('localFoul')">⚠️ Foul</button>
+                <button (click)="triggerEvent('localPenalty')">🔥 Penalty</button>
+                <button (click)="triggerEvent('localYellowCard')">🟨 Yellow Card</button>
+                <button (click)="triggerEvent('localOffside')">🚩 Offside</button>
+            </div>
+
+            <div>
+                <span>{{ matchState()?.visitor }} Actions</span>
+                <button (click)="triggerEvent('visitorGoal')">⚽ Goal</button>
+                <button (click)="triggerEvent('visitorFoul')">⚠️ Foul</button>
+                <button (click)="triggerEvent('visitorPenalty')">🚨 Penalty</button>
+                <button (click)="triggerEvent('visitorYellowCard')">🟨 Card</button>
+                <button (click)="triggerEvent('visitorOffside')">🚩 Offside</button>
+            </div>
+        </div>
+
+        <button (click)="finishMatch()" class="whistle" style="width:100%">Full-Time Whistle</button>
+    </fieldset>
+
+    <fieldset>
+        <legend>Match Timeline</legend>
+        <div class="timeline">
+            @for (alert of matchTimeline(); track alert) {
+            <p [class.alert-malaga]="alert.includes('GOAL FOR MÁLAGA CF')"
+                [class.alert-visitor]="alert.includes('GOAL') && !alert.includes('MÁLAGA')">
+                <strong>{{ alert }}</strong>
+            </p>
+            } @empty {
+            <p class="empty">No new live events on the pitch right now...</p>
+            }
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend>
+            {{ isLateFanConnected() ? 'Latest Goal' : 'Late Fan' }}
+        </legend>
+        @if (!isLateFanConnected()) {
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+            <p>Entering La Rosaleda late? see what you've missed.</p>
+            <button class="late" (click)="connectLateFan()">Connect</button>
+        </div>
+        } @else {
+        <div>
+            @if (latestGoals(); as goalLog) {
+            <p><strong>{{ goalLog }}</strong></p>
+            } @else {
+            <p class="empty">No goals have been scored yet.</p>
+            }
+        </div>
+        }
+    </fieldset>
+</div>

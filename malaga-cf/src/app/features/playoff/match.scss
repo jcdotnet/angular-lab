@@ -1,0 +1,100 @@
+.rosaleda {
+  font-family: sans-serif;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 20px;
+
+  fieldset {
+    border: 1px solid #bbb;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  legend {
+    font-weight: bold;
+    padding: 0 6px;
+  }
+
+  h2 { 
+    text-align: center; 
+    margin: 10px 0; 
+  }
+  
+  p { 
+    text-align: center; 
+    margin: 0; 
+  }
+
+  .grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 48%;
+    }
+
+    span {
+      font-size: 0.85rem;
+      color: #666;
+      font-weight: bold;
+    }
+  }
+
+  button {
+    padding: 6px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background: #fcfcfc;
+    border-radius: 4px;
+    text-align: left;
+    transition: background 0.2s ease;
+
+    &:hover { 
+      background: #eee; 
+    }
+  }
+
+  .whistle, .late {
+    padding: 10px;
+    background: #0084c1;
+    color: white;
+    font-weight: bold;
+    border: none;
+    text-align: center;
+
+    &:hover { 
+      background: #006699; 
+    }
+  }
+
+  .timeline {
+    background: #f9f9f9;
+    padding: 10px;
+    border-left: 4px solid #bbb;
+    
+    p { 
+      text-align: left; 
+      color: #333;
+      &.alert-malaga {
+        color: #0084c1;
+        font-weight: bold;
+      }
+
+      &.alert-visitor {
+        color: #e53935;
+      }
+    }
+
+    .empty { 
+      color: #888; 
+      font-style: italic; 
+    }
+  }
+}
