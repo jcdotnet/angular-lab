@@ -10,7 +10,7 @@
         <div class="flex-1 pr" id="search-box-div">
           <div class="navbar account-links">
             <ul>
-              @if (loggedOut) {
+              @if (!currentUserName()) {
               <li>
                 <a routerLink="/login">Login</a>
               </li>
@@ -19,7 +19,10 @@
               </li>
               }
               @else {
-                <li>
+              <li class="user-greeting">
+                <span>Welcome, {{ currentUserName() }}</span>
+              </li>
+              <li>
                 <a href="#" (click)="onLogout($event)">Logout</a>
               </li>
               }

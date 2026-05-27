@@ -14,6 +14,13 @@ export class AuthService {
 
 	currentUserName = signal<string|null|undefined>(null);
 
+	constructor() {
+		const userName = localStorage['userName'];
+		if (userName) {
+			this.currentUserName.set(userName);
+		}
+	}
+
 	login(user: LoginModel) {
 		return this.httpClient.post<LoginModel>(
 			API_BASE_URL + 'login',

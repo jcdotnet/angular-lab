@@ -8,20 +8,43 @@
 					<tr>
 						<th>#</th>
 						<th>Name</th>
+						<th>Country</th>
 					</tr>
 				</thead>
 				<tbody formArrayName="cities">
-					@for (city of cities(); track city.id; let idx = $index) {
+					@for (city of cities(); track city.cityId; let idx = $index) {
 					<tr>
 						<td>{{ idx + 1}}</td>
+						<!-- City name -->
 						<td [formGroupName]="idx">
 							<input type="text" formControlName="name"
-								[ngClass]="{ 'borderless-textbox': city.id != editCityId, 'form-input': city.id == editCityId }"
-								[disableControl]="city.id != editCityId" />
+								[ngClass]="{ 'borderless-textbox': city.cityId != editCityId, 'form-input': city.cityId == editCityId }"
+								[disableControl]="city.cityId != editCityId" />
+							@if (getCityNameControl(idx)?.hasError('required')) {
+							<span class="text-red">
+								The city name is required
+							</span>
+							}
+							@if (getCityNameControl(idx)?.hasError('minlength')) {
+							<span class="text-red">
+								The city name must be at least 2 characters long
+							</span>
+							}
+						</td>
+
+						<!-- Country-->
+						<td [formGroupName]="idx">
+							<select formControlName="countryId"
+								[ngClass]="{ 'borderless-textbox': city.cityId != editCityId, 'form-input': city.cityId == editCityId }"
+								[disableControl]="city.cityId != editCityId">
+								@for (country of countries(); track country.id) {
+								<option [value]="country.id">{{ country.countryName }}</option>
+								}
+							</select>
 						</td>
 
 						<td style="width:200px">
-							@if (city.id != editCityId) {
+							@if (city.cityId != editCityId) {
 							<button class="button button-blue-back" (click)="onEdit(city)">Edit</button>
 							<button class="button button-red-back ml" (click)="onDelete(city, idx)">Delete</button>
 							} @else {
@@ -33,9 +56,8 @@
 				</tbody>
 			</table>
 		</div>
-		<button type="button" class="button button-blue-back mt" (click)="onRefresh()">Refresh</button>
+		<!-- <button type="button" class="button button-blue-back mt" (click)="onRefresh()">Refresh</button> -->
 	</div>
-
 	<div class="flex-1 w-50">
 
 		<div class="form-container">
@@ -55,13 +77,37 @@
 						{
 						<span class="text-red">The city name is required</span>
 						}
+						@if ((cityForm.touched || cityFormSubmitted) &&
+						(cityForm.controls['name'].errors?.['minlength']))
+						{
+						<span class="text-red">The city name must be at least 2 characters long</span>
+						}
+					</div>
+
+					<div class="form-field flex">
+						<div class="w-25">
+							<label for="countryId" class="form-label pt">Country</label>
+						</div>
+
+						<div class="flex-1">
+							<select class="form-input" id="countryId" formControlName="countryId">
+								<option value="">-- Select a Country --</option>
+								@for (country of countries(); track country.id) {
+								<option [value]="country.id">{{ country.countryName }}</option>
+								}
+							</select>
+
+							@if ((cityForm.touched || cityFormSubmitted) &&
+							(cityForm.controls['countryId'].errors?.['required']))
+							{
+							<span class="text-red">Selecting a country is required</span>
+							}
+						</div>
 					</div>
 				</div>
 
-
 				<div class="form-field flex">
 					<div class="w-25"></div>
-
 					<div class="flex-1">
 						<button class="button button-green-back">Create</button>
 					</div>
@@ -70,3 +116,10 @@
 		</div>
 	</div>
 </div>
+
+@if (error()) {
+<div
+	style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #000; padding:30px; border-radius: 10px">
+	<span style="color:red;">{{ error() }}</span>
+</div>
+}

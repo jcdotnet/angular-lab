@@ -1,4 +1,14 @@
 export interface City {
-  id: string | null;
-  name: string | null;
+  cityId?: string;
+  name: string;
+  countryId: string
+}
+
+export interface Citizen {
+  id?: string;   
+  fullName: string;   
+  dateOfBirth: string;
+  address: string;    
+  cityId: string;  
+  cityName?: string; 
 }

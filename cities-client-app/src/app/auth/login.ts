@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from './auth.service';
@@ -13,6 +13,8 @@ import { LoginModel } from './login.model';
 export class Login {
   private authService = inject(AuthService);
   private router = inject(Router);
+
+  error = signal<string>('');
 
   form = new FormGroup({
     email: new FormControl('', {
@@ -45,12 +47,25 @@ export class Login {
 
         localStorage['token'] = response.token;
         localStorage['refreshToken'] = response.refreshToken;
+        localStorage['userName'] = response.email || ''; 
 
         this.router.navigate(['/cities']);
       },
       error: (error) => {
-        console.log(error); // error.message
+        console.log(error);
+        if (error.status === 0) {
+          this.showError('Cannot connect to the server. Please try later.');
+        } else if (error.status === 500) {
+          this.showError('Invalid username or password.');
+        } else {
+          this.showError(error.message);
+        }
       },
     });
+  }
+  
+  private showError(message: string): void {
+    this.error.set(message);
+    setTimeout(() => this.error.set(''), 3000);
   }
 }
