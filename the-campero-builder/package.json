@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "deploy": "ng build --base-href /angular-lab/the-campero-builder/ && npx angular-cli-ghpages --dir=dist/the-campero-builder/browser",
+    "deploy": "if exist dist rmdir /s /q dist && ng build --base-href /angular-lab/the-campero-builder/ && if not exist dist\\angular-lab\\the-campero-builder mkdir dist\\angular-lab\\the-campero-builder && xcopy /E /I /Y dist\\the-campero-builder\\browser\\* dist\\angular-lab\\the-campero-builder && xcopy /Y dist\\the-campero-builder\\browser\\404.html dist\\angular-lab && npx angular-cli-ghpages --dir=dist/angular-lab --add",
     "test": "ng test"
   },
   "private": true,
