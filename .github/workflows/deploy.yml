@@ -1,0 +1,80 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Checkout existing gh-pages content
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages-source
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Install dependencies
+        working-directory: malaga-cf
+        run: npm ci
+
+      - name: Build
+        working-directory: malaga-cf
+        run: npx ng build --configuration production --base-href /angular-lab/malaga-cf/
+
+      - name: Install dependencies
+        working-directory: the-campero-builder
+        run: npm ci
+
+      - name: Build
+        working-directory: the-campero-builder
+        run: npx ng build --configuration production --base-href /angular-lab/the-campero-builder/
+
+      - name: Install dependencies
+        working-directory: websocket-chat-client
+        run: npm ci
+
+      - name: Build
+        working-directory: websocket-chat-client
+        run: npx ng build --configuration production --base-href /angular-lab/websocket-chat-client/
+
+      - name: Prepare
+        run: |
+          mkdir -p _site/malaga-cf
+          mkdir -p _site/the-campero-builder
+          mkdir -p _site/websocket-chat-client
+
+          cp -a malaga-cf/dist/malaga-cf/browser/. _site/malaga-cf/
+          cp -a the-campero-builder/dist/the-campero-builder/browser/. _site/the-campero-builder/
+          cp -a websocket-chat-client/dist/websocket-chat-client/browser/. _site/websocket-chat-client/
+
+          cp gh-pages-source/404.html _site/404.html
+          touch _site/.nojekyll
+
+      - name: Upload
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+
