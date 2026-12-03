@@ -1,0 +1,10 @@
+<div class="message"
+  [class.me]="message().username === currentUsername()"
+  [class.user]="message().username !== currentUsername() && message().username !== 'Info'"
+  [class.info]="message().username === 'Info'"
+>
+  @if (message().username !== 'Info') {
+    <strong>{{ message().username }}</strong>
+  }
+  <span>{{ message().message }}</span>
+</div>

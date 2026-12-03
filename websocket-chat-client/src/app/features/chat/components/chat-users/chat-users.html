@@ -1,0 +1,9 @@
+<section class="users-panel">
+  <h2>Connected users</h2>
+
+  <ul>
+    @for (user of users(); track user) {
+      <li>{{ user }}</li>
+    }
+  </ul>
+</section>

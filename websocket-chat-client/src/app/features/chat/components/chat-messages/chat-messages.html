@@ -1,0 +1,23 @@
+<section class="messages-panel">
+  <h2>Messages</h2>
+
+  <div class="messages">
+    @for (message of messages(); track $index) {
+      <app-chat-message [message]="message" [currentUsername]="chatService.currentUsername"/>
+    }
+  </div>
+
+  <div class="chat-footer">
+    <div class="message-container">
+      <label for="message">Message:</label>
+      <input id="message" 
+        type="text"   
+        [formControl]="messageControl"
+        (keydown.enter)="sendMessage()"
+        />
+      <button (click)="sendMessage()" [disabled]="!isConnected() || !messageControl.value.trim()">
+        Send
+      </button>
+    </div>
+  </div>
+</section>

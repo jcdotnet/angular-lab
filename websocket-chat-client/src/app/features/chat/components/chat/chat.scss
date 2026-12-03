@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.chat-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 1rem;
+
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chat-page {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+
+  @media (max-width: 767px) {
+    margin: 1rem auto;
+    padding: 0 0.5rem;
+  }
+
+  @media (max-width: 360px) {
+    margin: 0;
+    padding: 0;
+  }
+}

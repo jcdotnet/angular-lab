@@ -1,0 +1,29 @@
+:host {
+  display: flex;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  max-width: 75%;
+
+  &.me {
+    margin-left: auto;
+  }
+
+  &.user {
+    background-color: #ddd;
+  }
+
+  &.info {
+    margin-inline: auto; // margin-left: auto; margin-right: auto;
+    padding: 0.5rem;
+    color: #777;
+    font-size: 0.8rem;
+    border-radius: 5px;
+  }
+}
