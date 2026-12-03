@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
-import { ChatMessage, Message } from '../models/messages';
+import { Message } from '../models/messages';
 import { MessageType } from '../models/message-type';
 
-const API_URL = 'wss://localhost:7256/api/chat/ws';
+const API_URL = 'wss://websocket-chat-api-b4aqawcsf9dudwes.spaincentral-01.azurewebsites.net/api/chat/ws';
 
 @Injectable({
   providedIn: 'root',
