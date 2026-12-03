@@ -1,7 +1,6 @@
 
-# Angular Lab
-
-This is my personal space for feature testing and continuous learning with Angular.
+# angular-lab
+A repository for experimenting with Angular.
 
 ## Projects
 * [Book Fair](./book-fair) - NgRx state management
@@ -9,6 +8,6 @@ This is my personal space for feature testing and continuous learning with Angul
 * [Málaga CF](./malaga-cf) - RxJS Subjects 
 * [Nodus](https://github.com/jcdotnet/nodus) - Standalone project
 * [The Campero Builder](./the-campero-builder) - Reactive forms 
+* [Websocket chat client](./websocket-chat-client) - WebSockets and real-time communication
 
----
-Part of my lab repos covering .NET, Java/Spring, C++, and modern Web Development.
+**[Chat Live Demo](https://jcdotnet.github.io/angular-lab/websocket-chat-client/)**
